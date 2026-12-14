@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training & Development | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f6fc;
+            color: #17243d;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 255px;
+            height: 100vh;
+            padding: 32px 22px;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: white;
+            margin: 0 8px 55px;
+        }
+
+        .brand span {
+            color: #58dce9;
+        }
+
+        .menu-label {
+            color: #a9c2df;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0 12px 14px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            color: #c5d6ed;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,.13);
+        }
+
+        .nav-link.active {
+            border-left: 3px solid #58dce9;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 35px 42px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            color: #8995a8;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .training-card {
+            background: white;
+            padding: 26px;
+            border-radius: 15px;
+            border: 1px solid #e5eaf2;
+            margin-bottom: 20px;
+        }
+
+        .training-card h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #53627a;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            font-size: 13px;
+            color: #75839b;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: #17243d;
+            margin-top: 5px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #e5f8ed;
+            color: #187746;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: capitalize;
+            margin-bottom: 18px;
+        }
+
+        .empty {
+            background: white;
+            padding: 45px;
+            border-radius: 15px;
+            border: 1px solid #e5eaf2;
+            text-align: center;
+            color: #8995a8;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .brand {
+                margin-bottom: 25px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Skill<span>Bridge.</span></div>
+
+    <div class="menu-label">MENU</div>
+
+    <a href="{% url 'dashboard' %}" class="nav-link">
+        ◈ &nbsp; Dashboard
+    </a>
+
+    <a href="{% url 'profile' %}" class="nav-link">
+        ◎ &nbsp; My Profile
+    </a>
+
+    <a href="{% url 'opportunities' %}" class="nav-link">
+        ⌕ &nbsp; Find Opportunities
+    </a>
+
+    <a href="{% url 'my_applications' %}" class="nav-link">
+        ▤ &nbsp; My Applications
+    </a>
+
+    <a href="{% url 'notifications' %}" class="nav-link">
+        ♧ &nbsp; Notification History
+    </a>
+
+    <a href="{% url 'training' %}" class="nav-link active">
+        ✦ &nbsp; Training
+    </a>
+
+    <div class="sidebar-bottom">
+        <div class="menu-label">ACCOUNT</div>
+        <a href="{% url 'logout' %}" class="nav-link">
+            ↪ &nbsp; Logout
+        </a>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h1>Training & Development</h1>
+        <p>Improve your skills through available training programs.</p>
+    </header>
+
+    {% for training in trainings %}
+
+        <section class="training-card">
+
+            <span class="status">{{ training.status }}</span>
+
+            <h2>{{ training.training_title }}</h2>
+
+            <p class="description">
+                {{ training.description }}
+            </p>
+
+            <div class="details">
+
+                <div class="detail-item">
+                    Delivery Mode
+                    <strong>{{ training.delivery_mode|title }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    Training Provider
+                    <strong>{{ training.provider.provider_name }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    Start Date
+                    <strong>{{ training.start_date|date:"d M Y" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    End Date
+                    <strong>{{ training.end_date|date:"d M Y" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    Quota
+                    <strong>{{ training.quota }} Participants</strong>
+                </div>
+
+                <div class="detail-item">
+                    Fee
+                    <strong>
+                        {% if training.fee == 0 %}
+                            Free
+                        {% else %}
+                            Rp{{ training.fee|floatformat:0 }}
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    {% empty %}
+
+        <section class="empty">
+            <h3>No Training Programs Available</h3>
+            <p style="margin-top: 8px;">
+                There are currently no open training programs.
+            </p>
+        </section>
+
+    {% endfor %}
+
+</main>
+
+</body>
+</html>

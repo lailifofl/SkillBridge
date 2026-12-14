@@ -1,0 +1,644 @@
+
+{% load static humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ vacancy.job_title }} | SkillBridge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #10264d;
+    --blue: #174b91;
+    --teal: #087d9f;
+    --cyan: #58dce9;
+    --background: #f3f6fc;
+    --text: #17243d;
+    --muted: #8995a8;
+    --border: #e5eaf2;
+    --green: #15966b;
+    --red: #dc6464;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    width: 255px;
+    height: 100vh;
+    padding: 32px 22px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+}
+
+.brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: white;
+    margin: 0 8px 55px;
+}
+
+.brand span {
+    color: #58dce9;
+}
+
+.menu-label {
+    color: #a9c2df;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 12px 14px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    color: #c5d6ed;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,255,255,.13);
+}
+
+.nav-link.active {
+    border-left: 3px solid #58dce9;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+/* MAIN */
+.main {
+    margin-left: 255px;
+    padding: 35px 42px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.back-btn {
+    padding: 11px 17px;
+    border-radius: 9px;
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.back-btn:hover {
+    background: #edf4ff;
+}
+
+.apply-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #245dbb, #287fce);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.apply-btn:hover {
+    opacity: .9;
+    transform: translateY(-2px);
+}
+
+/* CARDS */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    margin-bottom: 22px;
+    transition: .2s;
+}
+
+.card:hover {
+    box-shadow: 0 12px 30px rgba(16,38,77,.06);
+}
+
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.company-name {
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.verified {
+    display: inline-block;
+    background: #e5f5fa;
+    color: var(--teal);
+    font-size: 10px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    margin-left: 5px;
+}
+
+.job-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.job-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.meta-item {
+    background: #e5f5fa;
+    color: var(--blue);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.salary {
+    color: #2875c7;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+/* SECTION */
+.section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.description,
+.company-description {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #53627a;
+    white-space: pre-line;
+}
+
+/* SKILL MATCH */
+.match-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.match-number {
+    color: var(--blue);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.progress-bg {
+    width: 100%;
+    height: 10px;
+    background: #edf1f7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    border-radius: 20px;
+}
+
+.match-caption {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+/* SKILLS */
+.skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.skill-name {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.skill-level {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+    line-height: 1.7;
+}
+
+.skill-status {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.matched {
+    background: #e9f8f2;
+    color: var(--green);
+}
+
+.missing {
+    background: #fff0f0;
+    color: var(--red);
+}
+
+.mandatory {
+    color: #d18a36;
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+/* COMPANY */
+.company-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.company-info a {
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.company-info a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media(max-width: 950px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main {
+        margin-left: 220px;
+        padding: 28px;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .brand {
+        margin-bottom: 25px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .job-title {
+        font-size: 21px;
+    }
+
+    .skill-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Skill<span>Bridge.</span></div>
+
+    <div class="menu-label">MENU</div>
+
+    <a href="{% url 'dashboard' %}" class="nav-link">
+        ◈ &nbsp; Dashboard
+    </a>
+
+    <a href="{% url 'profile' %}" class="nav-link">
+        ◎ &nbsp; My Profile
+    </a>
+
+    <a href="{% url 'opportunities' %}" class="nav-link active">
+        ⌕ &nbsp; Find Opportunities
+    </a>
+
+    <a href="{% url 'my_applications' %}" class="nav-link">
+    ▤ &nbsp; My Applications
+</a>
+
+    <div class="sidebar-bottom">
+        <div class="menu-label">ACCOUNT</div>
+
+        <a href="{% url 'logout' %}" class="nav-link">
+            ↪ &nbsp; Logout
+        </a>
+    </div>
+</aside>
+
+<main class="main">
+
+{% if messages %}
+    {% for message in messages %}
+        <div style="background:#e9f8f2; color:#15966b; padding:15px; border-radius:10px; margin-bottom:20px;">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+    <header class="topbar">
+        <div>
+            <h1>Job Details</h1>
+            <p>Explore the opportunity and check your skill compatibility.</p>
+        </div>
+
+        <a href="{% url 'opportunities' %}" class="back-btn">
+            ← Back to Jobs
+        </a>
+    </header>
+
+    <!-- JOB INFORMATION -->
+    <section class="card">
+
+        <div class="job-header">
+            <div>
+                <div class="company-name">
+                    {{ vacancy.company_name }}
+
+                    {% if vacancy.is_verified %}
+                        <span class="verified">✓ Verified</span>
+                    {% endif %}
+                </div>
+
+                <h2 class="job-title">{{ vacancy.job_title }}</h2>
+
+                <div class="job-meta">
+                    <span class="meta-item">
+                        {{ vacancy.employment_type|cut:"_"|title }}
+                    </span>
+
+                    <span class="meta-item">
+                        {{ vacancy.work_arrangement|cut:"_"|title }}
+                    </span>
+
+                    {% if vacancy.deadline %}
+                        <span class="meta-item">
+                            Deadline: {{ vacancy.deadline|date:"d M Y" }}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <div class="salary">
+                    {% if vacancy.salary_min and vacancy.salary_max %}
+                        Rp {{ vacancy.salary_min|floatformat:0|intcomma }} – Rp {{ vacancy.salary_max|floatformat:0|intcomma }}
+                    {% elif vacancy.salary_min %}
+                        Starting from Rp {{ vacancy.salary_min|floatformat:0|intcomma }}
+                    {% elif vacancy.salary_max %}
+                        Up to Rp {{ vacancy.salary_max|floatformat:0|intcomma }}
+                    {% else %}
+                        Salary not specified
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+           <form method="POST" action="{% url 'apply_job' vacancy.vacancy_id %}" style="margin-top:25px;">
+            {% csrf_token %}
+            <button type="submit" class="apply-btn">
+                Apply Now →
+            </button>
+        </form>
+
+    </section>
+
+    <!-- JOB DESCRIPTION -->
+    <section class="card">
+
+        <h3 class="section-title">Job Description</h3>
+
+        <div class="description">
+            {{ vacancy.description|default:"No job description provided." }}
+        </div>
+
+    </section>
+
+    <!-- SKILL MATCH -->
+    <section class="card">
+
+        <div class="match-header">
+            <div>
+                <h3 class="section-title" style="margin-bottom:5px;">
+                    Your Skill Match
+                </h3>
+
+                <p style="font-size:12px;color:#8995a8;">
+                    Comparison between your skills and job requirements.
+                </p>
+            </div>
+
+            <div class="match-number">
+                {{ match_percentage }}%
+            </div>
+        </div>
+
+        <div class="progress-bg">
+            <div class="progress-fill"
+                 style="width:{{ match_percentage }}%;">
+            </div>
+        </div>
+
+        <p class="match-caption">
+            {{ matched_skills }} of {{ required_skills|length }} required skills matched.
+        </p>
+
+    </section>
+
+    <!-- REQUIRED SKILLS -->
+    <section class="card">
+
+        <h3 class="section-title">Required Skills</h3>
+
+        {% if required_skills %}
+
+            <div class="skill-list">
+
+                {% for skill in required_skills %}
+
+                    <div class="skill-item">
+
+                        <div>
+                            <div class="skill-name">
+                                {{ skill.skill_name }}
+
+                                {% if skill.is_mandatory %}
+                                    <span class="mandatory">Required</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="skill-level">
+                                Required level: {{ skill.required_level|title }}
+                                <br>
+                                Your level:
+                                {{ skill.user_proficiency|default:"Not added"|title }}
+                            </div>
+                        </div>
+
+                        {% if skill.is_match %}
+                            <span class="skill-status matched">
+                                ✓ Matched
+                            </span>
+                        {% else %}
+                            <span class="skill-status missing">
+                                ✕ Missing
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="empty">
+                No specific skills have been listed for this vacancy.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <!-- COMPANY INFORMATION -->
+    <section class="card">
+
+        <h3 class="section-title">About the Company</h3>
+
+        <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;">
+            {{ vacancy.company_name }}
+        </h4>
+
+        {% if vacancy.industry %}
+            <p style="font-size:12px;color:#8995a8;margin-top:7px;">
+                {{ vacancy.industry }}
+            </p>
+        {% endif %}
+
+        <div class="company-description" style="margin-top:12px;">
+            {{ vacancy.company_description|default:"No company description available." }}
+        </div>
+
+        {% if vacancy.website_url %}
+            <div class="company-info">
+                <a href="{{ vacancy.website_url }}" target="_blank" rel="noopener noreferrer">
+                    Visit Company Website ↗
+                </a>
+            </div>
+        {% endif %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

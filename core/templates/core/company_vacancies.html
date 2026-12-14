@@ -1,0 +1,258 @@
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Vacancies | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f6fc;
+            color: #17243d;
+        }
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            padding: 32px 22px;
+            background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+            color: white;
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin: 0 8px 55px;
+        }
+
+        .menu-label {
+            color: #a9bdd8;
+            font-size: 11px;
+            margin: 0 10px 15px;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            color: #dce8f8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .menu-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-weight: 700;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            color: #8995a8;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .logout {
+            color: #2457a7;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .vacancy-card {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 18px;
+        }
+
+        .vacancy-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #8995a8;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e8f7ee;
+            color: #237447;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .empty {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 45px;
+            text-align: center;
+            color: #8995a8;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2457a7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">SkillBridge.</div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="{% url 'dashboard' %}" class="menu-item">
+            Dashboard
+        </a>
+
+        <a href="{% url 'company_profile' %}" class="menu-item">
+            Company Profile
+        </a>
+
+        <a href="{% url 'company_vacancies' %}" class="menu-item active">
+            Manage Vacancies
+        </a>
+
+       <a href="{% url 'company_applicants' %}" class="menu-item">
+    Applicants
+</a>
+    </aside>
+
+    <main class="main">
+
+        
+<div class="topbar">
+    <div>
+        <h1>Manage Vacancies</h1>
+        <p class="subtitle">
+            Manage your company's job vacancies.
+        </p>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 22px;">
+        <a href="{% url 'add_vacancy' %}"
+           style="background: #2457a7; color: white; padding: 12px 18px; border-radius: 9px; text-decoration: none; font-size: 13px; font-weight: 700;">
+            + Add New Vacancy
+        </a>
+
+        <a href="{% url 'logout' %}" class="logout">Logout</a>
+    </div>
+</div>
+
+
+        <a href="{% url 'dashboard' %}" class="back">
+            ← Back to Dashboard
+        </a>
+
+        {% if vacancies %}
+            {% for vacancy in vacancies %}
+                <div class="vacancy-card">
+
+                    <h3>{{ vacancy.job_title }}</h3>
+
+                    <div class="details">
+                        <span>Employment: {{ vacancy.employment_type }}</span>
+                        <span>Arrangement: {{ vacancy.work_arrangement }}</span>
+
+                        {% if vacancy.salary_min %}
+    <span>Min Salary: Rp{{ vacancy.salary_min|floatformat:"0g" }}</span>
+{% endif %}
+
+{% if vacancy.salary_max %}
+    <span>Max Salary: Rp{{ vacancy.salary_max|floatformat:"0g" }}</span>
+{% endif %}
+
+                        <span>Deadline: {{ vacancy.deadline|default:"Not specified" }}</span>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+
+    <span class="status">
+        {{ vacancy.status|title }}
+    </span>
+
+    <div style="display: flex; gap: 10px;">
+
+    <a href="{% url 'edit_vacancy' vacancy.vacancy_id %}"
+       style="background: #e8f0ff; color: #2457a7; padding: 9px 17px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 700;">
+        Edit
+    </a>
+
+    <form method="POST"
+          action="{% url 'delete_vacancy' vacancy.vacancy_id %}"
+          onsubmit="return confirm('Are you sure you want to delete this vacancy?');">
+        {% csrf_token %}
+
+        <button type="submit"
+                style="background: #feecec; color: #d93636; padding: 9px 17px; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;">
+            Delete
+        </button>
+    </form>
+
+</div>
+
+</div>
+
+                </div>
+            {% endfor %}
+
+        {% else %}
+            <div class="empty">
+                <h3>No vacancies yet</h3>
+                <p>Your company's job vacancies will appear here.</p>
+            </div>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

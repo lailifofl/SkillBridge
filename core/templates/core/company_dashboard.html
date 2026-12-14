@@ -1,0 +1,248 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard | SkillBridge</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f6fc;
+            color: #17243d;
+        }
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            padding: 32px 22px;
+            background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+            color: white;
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin: 0 8px 55px;
+        }
+
+        .menu-label {
+            color: #a9bdd8;
+            font-size: 11px;
+            margin: 0 10px 15px;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            color: #dce8f8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .menu-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-weight: 700;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+        }
+
+        .welcome {
+            color: #8995a8;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .logout {
+            color: #2457a7;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #174b91, #087d9f);
+            padding: 35px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .hero h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #e0efff;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.card {
+    display: block;
+    min-width: 0;
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 15px;
+    padding: 25px;
+    text-decoration: none;
+    color: #17243d;
+    transition: 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(23, 36, 61, 0.08);
+}
+
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #eaf5ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #8995a8;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">SkillBridge.</div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="{% url 'dashboard' %}" class="menu-item active">
+            Dashboard
+        </a>
+
+       <a href="{% url 'company_profile' %}" class="menu-item">
+    Company Profile
+</a>
+       <a href="{% url 'company_vacancies' %}" class="menu-item">
+    Manage Vacancies
+</a>
+       <a href="{% url 'company_applicants' %}" class="menu-item">
+    Applicants
+</a>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1>Company Dashboard</h1>
+                <p class="welcome">
+                    Welcome back, {{ user_name }}!
+                </p>
+            </div>
+
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </div>
+
+        <section class="hero">
+            <h2>Find the Right Talent for Your Company</h2>
+            <p>
+                Manage your company's job vacancies, discover qualified
+                candidates, and connect with potential employees through SkillBridge.
+            </p>
+        </section>
+
+        
+<h2 class="section-title">Company Management</h2>
+
+<div class="cards">
+
+    <a href="{% url 'company_profile' %}" class="card">
+        <div class="card-icon">🏢</div>
+        <h3>Company Profile</h3>
+        <p>Manage your company information and keep your profile up to date.</p>
+    </a>
+
+    <a href="{% url 'company_vacancies' %}" class="card">
+    <div class="card-icon">💼</div>
+    <h3>Manage Vacancies</h3>
+    <p>Create, update, and manage job vacancies for your company.</p>
+</a>
+
+    <a href="{% url 'company_applicants' %}" class="card">
+    <div class="card-icon">👥</div>
+    <h3>Applicants</h3>
+    <p>View candidates who have applied to your job vacancies.</p>
+</a>
+
+</div>
+
+    </main>
+
+</body>
+</html>

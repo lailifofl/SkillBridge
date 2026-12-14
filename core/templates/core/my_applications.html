@@ -1,0 +1,371 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f6fc;
+            color: #17243d;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 255px;
+            height: 100vh;
+            padding: 32px 22px;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: white;
+            margin: 0 8px 55px;
+        }
+
+        .brand span {
+            color: #58dce9;
+        }
+
+        .menu-label {
+            color: #a9c2df;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0 12px 14px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            color: #c5d6ed;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,.13);
+        }
+
+        .nav-link.active {
+            border-left: 3px solid #58dce9;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 35px 42px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            color: #8995a8;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e5eaf2;
+            margin-bottom: 18px;
+        }
+
+        .application {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 24px;
+}
+
+.application > div:last-child {
+    width: 100%;
+    max-width: 520px;
+    justify-self: start;
+}
+
+        .job-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .company {
+            color: #087d9f;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            color: #8995a8;
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: capitalize;
+            background: #e5f5fa;
+            color: #087d9f;
+            white-space: nowrap;
+        }
+
+        .status-notification {
+    margin-top: 16px;
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.notification-submitted {
+    background: #eaf3ff;
+    color: #2457a7;
+}
+
+.notification-reviewing {
+    background: #fff5df;
+    color: #9a6700;
+}
+
+.notification-accepted {
+    background: #e5f8ed;
+    color: #187746;
+}
+
+.notification-rejected {
+    background: #fff0f0;
+    color: #c03939;
+}
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            color: #8995a8;
+            font-size: 14px;
+        }
+
+        .detail-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 15px;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #245dbb, #287fce);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.detail-btn:hover {
+    opacity: .9;
+    transform: translateY(-2px);
+}
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .brand {
+                margin-bottom: 25px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px;
+            }
+
+            .application {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Skill<span>Bridge.</span></div>
+
+    <div class="menu-label">MENU</div>
+
+    <a href="{% url 'dashboard' %}" class="nav-link">
+        ◈ &nbsp; Dashboard
+    </a>
+
+    <a href="{% url 'profile' %}" class="nav-link">
+        ◎ &nbsp; My Profile
+    </a>
+
+    <a href="{% url 'opportunities' %}" class="nav-link">
+        ⌕ &nbsp; Find Opportunities
+    </a>
+
+    <a href="{% url 'my_applications' %}" class="nav-link active">
+        ▤ &nbsp; My Applications
+    </a>
+
+    <a href="{% url 'notifications' %}" class="nav-link">
+    ♧ &nbsp; Notification History
+</a>
+
+<a href="{% url 'training' %}" class="nav-link">
+    ✦ &nbsp; Training
+</a>
+
+    <div class="sidebar-bottom">
+        <div class="menu-label">ACCOUNT</div>
+        <a href="{% url 'logout' %}" class="nav-link">
+            ↪ &nbsp; Logout
+        </a>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h1>My Applications</h1>
+        <p>Track and manage your job applications.</p>
+    </header>
+
+    {% if applications %}
+
+        {% for application in applications %}
+
+            <section class="card">
+                <div class="application">
+
+                    <div>
+                        <h2 class="job-title">
+                            {{ application.job_title }}
+                        </h2>
+
+                        <p class="company">
+                            {{ application.company_name }}
+                        </p>
+
+                        <p class="date">
+                            Applied on:
+                            {{ application.application_date|date:"d M Y" }}
+                        </p>
+
+                        <a href="{% url 'job_detail' application.vacancy_id %}"
+                           class="detail-btn">
+                            View Job Details →
+                        </a>
+                    </div>
+
+                   <div>
+    <span class="status">
+        {{ application.status }}
+    </span>
+
+    {% if application.status == 'submitted' %}
+        <div class="status-notification notification-submitted">
+            <strong>Application Submitted</strong><br>
+            Your application has been successfully submitted. Please wait for the company to review it.
+        </div>
+
+    {% elif application.status == 'reviewed' %}
+    <div class="status-notification notification-reviewing">
+        <strong>Application Reviewed</strong><br>
+        The company has reviewed your application.
+    </div>
+
+{% elif application.status == 'shortlisted' %}
+    <div class="status-notification notification-accepted">
+        <strong>Congratulations!</strong><br>
+        You have been shortlisted by the company.
+    </div>
+
+    {% elif application.status == 'accepted' %}
+        <div class="status-notification notification-accepted">
+            <strong>Congratulations!</strong><br>
+            Your application has been accepted by the company.
+        </div>
+
+    {% elif application.status == 'rejected' %}
+        <div class="status-notification notification-rejected">
+            <strong>Application Update</strong><br>
+            Unfortunately, your application was not accepted this time.
+        </div>
+    {% endif %}
+</div>
+
+                </div>
+            </section>
+
+        {% endfor %}
+
+    {% else %}
+
+        <section class="card">
+            <div class="empty">
+                <h3>No Applications Yet</h3>
+                <p style="margin-top:8px;">
+                    You haven't applied for any jobs yet.
+                </p>
+                <a href="{% url 'opportunities' %}" class="detail-btn">
+                    Explore Opportunities →
+                </a>
+            </div>
+        </section>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

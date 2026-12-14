@@ -1,0 +1,319 @@
+
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicants | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f6fc;
+            color: #17243d;
+        }
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            padding: 32px 22px;
+            background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+            color: white;
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0 8px 55px;
+        }
+
+        .menu-label {
+            color: #a9bdd8;
+            font-size: 11px;
+            margin: 0 10px 15px;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            color: #dce8f8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .menu-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-weight: 700;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            color: #8995a8;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .logout {
+            color: #2457a7;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .applicant-card {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .applicant-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .info {
+            color: #8995a8;
+            font-size: 13px;
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e8f0ff;
+            color: #2457a7;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.status-select {
+    padding: 9px 12px;
+    border: 1px solid #dce3ee;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #17243d;
+    background: white;
+}
+
+.status-button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2457a7;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+        .empty {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 45px;
+            text-align: center;
+            color: #8995a8;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2457a7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .profile-button {
+    display: inline-block;
+    margin: 8px 0 12px;
+    padding: 9px 16px;
+    background: #eaf3ff;
+    color: #2457a7;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-button:hover {
+    background: #d8e9ff;
+}
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">SkillBridge.</div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="{% url 'dashboard' %}" class="menu-item">
+            Dashboard
+        </a>
+
+        <a href="{% url 'company_profile' %}" class="menu-item">
+            Company Profile
+        </a>
+
+        <a href="{% url 'company_vacancies' %}" class="menu-item">
+            Manage Vacancies
+        </a>
+
+        <a href="{% url 'company_applicants' %}" class="menu-item active">
+            Applicants
+        </a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Applicants</h1>
+                <p class="subtitle">
+                    Review candidates who applied to your vacancies.
+                </p>
+            </div>
+
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="back">
+            ← Back to Dashboard
+        </a>
+
+        {% if applications %}
+            {% for application in applications %}
+                <div class="applicant-card">
+
+                    <h3>{{ application.job_seeker.user.full_name }}</h3>
+                    <a href="{% url 'applicant_detail' application.application_id %}"
+   class="profile-button">
+    View Profile
+</a>
+
+                    <div class="info">
+                        <div>
+                            <strong>Position:</strong>
+                            {{ application.vacancy.job_title }}
+                        </div>
+
+                        <div>
+                            <strong>Email:</strong>
+                            {{ application.job_seeker.user.email }}
+                        </div>
+
+                        <div>
+                            <strong>Applied Date:</strong>
+                            {{ application.application_date|date:"d M Y, H:i" }}
+                        </div>
+
+                        <div>
+                            <strong>Cover Letter:</strong>
+                            {{ application.cover_letter|default:"No cover letter provided."|linebreaksbr }}
+                        </div>
+
+                        <div>
+    <strong>CV:</strong>
+
+    {% if application.job_seeker.cv_url %}
+        <a href="{{ application.job_seeker.cv_url }}"
+           target="_blank"
+           rel="noopener noreferrer">
+            View CV
+        </a>
+    {% else %}
+        <span>CV not uploaded</span>
+    {% endif %}
+</div>
+                    </div>
+
+                    <form method="POST"
+      action="{% url 'update_application_status' application.application_id %}"
+      class="status-form">
+
+    {% csrf_token %}
+
+    <select name="status" class="status-select">
+        <option value="submitted" {% if application.status == 'submitted' %}selected{% endif %}>
+            Submitted
+        </option>
+
+        <option value="reviewed" {% if application.status == 'reviewed' %}selected{% endif %}>
+    Reviewed
+</option>
+
+<option value="shortlisted" {% if application.status == 'shortlisted' %}selected{% endif %}>
+    Shortlisted
+</option>
+
+        <option value="accepted" {% if application.status == 'accepted' %}selected{% endif %}>
+            Accepted
+        </option>
+
+        <option value="rejected" {% if application.status == 'rejected' %}selected{% endif %}>
+            Rejected
+        </option>
+    </select>
+
+    <button type="submit" class="status-button">
+        Update Status
+    </button>
+</form>
+
+                </div>
+            {% endfor %}
+
+        {% else %}
+            <div class="empty">
+                <h3>No applicants yet</h3>
+                <p>Applications for your vacancies will appear here.</p>
+            </div>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

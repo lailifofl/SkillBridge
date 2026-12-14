@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Vacancy | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f6fc;
+            color: #17243d;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 40px;
+        }
+
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        h1, h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        h1 {
+            font-size: 25px;
+        }
+
+        .subtitle, .description {
+            color: #8995a8;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 850px;
+        }
+
+        .form-card h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dfe5ef;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #17243d;
+            background: white;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 9px;
+            padding: 13px 22px;
+            background: linear-gradient(120deg, #2457a7, #087d9f);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2457a7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 9px;
+            background: #e8f7ee;
+            color: #237447;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="main">
+
+        <a href="{% url 'company_vacancies' %}" class="back">
+            ← Back to Manage Vacancies
+        </a>
+
+        <div class="topbar">
+            <h1>Edit Vacancy</h1>
+            <p class="subtitle">Update your job vacancy information.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="form-card">
+            <h2>Vacancy Information</h2>
+            <p class="description">
+                Make changes to your published job vacancy.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" name="job_title"
+                           value="{{ vacancy.job_title }}" required>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Employment Type</label>
+                        <select name="employment_type" required>
+                            <option value="full_time" {% if vacancy.employment_type == 'full_time' %}selected{% endif %}>Full Time</option>
+                            <option value="part_time" {% if vacancy.employment_type == 'part_time' %}selected{% endif %}>Part Time</option>
+                            <option value="internship" {% if vacancy.employment_type == 'internship' %}selected{% endif %}>Internship</option>
+                            <option value="contract" {% if vacancy.employment_type == 'contract' %}selected{% endif %}>Contract</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Work Arrangement</label>
+                        <select name="work_arrangement" required>
+                            <option value="onsite" {% if vacancy.work_arrangement == 'onsite' %}selected{% endif %}>Onsite</option>
+                            <option value="hybrid" {% if vacancy.work_arrangement == 'hybrid' %}selected{% endif %}>Hybrid</option>
+                            <option value="remote" {% if vacancy.work_arrangement == 'remote' %}selected{% endif %}>Remote</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Minimum Salary (IDR)</label>
+                        <input type="number" name="salary_min"
+                               value="{{ vacancy.salary_min|default_if_none:'' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Maximum Salary (IDR)</label>
+                        <input type="number" name="salary_max"
+                               value="{{ vacancy.salary_max|default_if_none:'' }}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Application Deadline</label>
+                    <input type="date" name="deadline"
+                           value="{{ vacancy.deadline|date:'Y-m-d' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Job Description</label>
+                    <textarea name="description" required>{{ vacancy.description }}</textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Update Vacancy
+                </button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

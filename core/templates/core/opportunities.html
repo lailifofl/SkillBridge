@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Opportunities | SkillBridge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #10264d;
+    --blue: #174b91;
+    --teal: #087d9f;
+    --cyan: #58dce9;
+    --background: #f3f6fc;
+    --text: #17243d;
+    --muted: #8995a8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    width: 255px;
+    height: 100vh;
+    padding: 32px 22px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+}
+
+.brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: white;
+    margin: 0 8px 55px;
+}
+
+.brand span {
+    color: #58dce9;
+}
+
+.menu-label {
+    color: #a9c2df;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 12px 14px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    color: #c5d6ed;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,255,255,.13);
+}
+
+.nav-link.active {
+    border-left: 3px solid #58dce9;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+/* MAIN */
+.main {
+    margin-left: 255px;
+    padding: 35px 42px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.role-badge {
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: #e5f5fa;
+    color: #174b91;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* VACANCY CARD */
+.vacancy-card {
+    background: white;
+    padding: 26px;
+    border-radius: 15px;
+    border: 1px solid #e5eaf2;
+    margin-bottom: 20px;
+    transition: .2s;
+}
+
+.vacancy-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(16,38,77,.08);
+}
+
+.vacancy-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.vacancy-card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.meta {
+    color: #75839b;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #53627a;
+    margin-bottom: 20px;
+}
+
+.match {
+    min-width: 105px;
+    text-align: center;
+    background: #e5f5fa;
+    color: #087d9f;
+    border-radius: 12px;
+    padding: 12px;
+    height: fit-content;
+}
+
+.match strong {
+    display: block;
+    font-size: 25px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.match span {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.salary {
+    font-weight: 700;
+    color: #2875c7;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.deadline {
+    color: #75839b;
+    font-size: 13px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f6;
+}
+
+.detail-btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #245dbb, #287fce);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.detail-btn:hover {
+    opacity: .9;
+    transform: translateY(-2px);
+}
+
+.empty {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #e5eaf2;
+    color: #75839b;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 950px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main {
+        margin-left: 220px;
+        padding: 28px;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .brand {
+        margin-bottom: 25px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px;
+    }
+
+    .vacancy-top {
+        flex-direction: column;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .match {
+        text-align: left;
+    }
+
+    .card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Skill<span>Bridge.</span></div>
+
+    <div class="menu-label">MENU</div>
+
+    <a href="{% url 'dashboard' %}" class="nav-link">
+        ◈ &nbsp; Dashboard
+    </a>
+
+    <a href="{% url 'profile' %}" class="nav-link">
+        ◎ &nbsp; My Profile
+    </a>
+
+    <a href="{% url 'opportunities' %}" class="nav-link active">
+        ⌕ &nbsp; Find Opportunities
+    </a>
+
+        <a href="{% url 'my_applications' %}" class="nav-link">
+        ▤ &nbsp; My Applications
+    </a>
+
+    <a href="{% url 'notifications' %}" class="nav-link">
+        ♧ &nbsp; Notification History
+    </a>
+
+    <a href="{% url 'training' %}" class="nav-link">
+        ✦ &nbsp; Training
+    </a>
+
+    <div class="sidebar-bottom">
+        <div class="menu-label">ACCOUNT</div>
+
+        <a href="{% url 'logout' %}" class="nav-link">
+            ↪ &nbsp; Logout
+        </a>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>Find Opportunities</h1>
+            <p>Discover job opportunities that match your skills.</p>
+        </div>
+
+        <div class="role-badge">Job Opportunities</div>
+    </header>
+
+    <!-- SEARCH & FILTER -->
+    <form method="GET" style="
+        display: flex;
+        gap: 12px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #e5eaf2;
+    ">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search job title..."
+            value="{{ search_query }}"
+            style="flex: 1; min-width: 180px; padding: 12px; border: 1px solid #dce3ed; border-radius: 8px;"
+        >
+
+        <select name="employment_type" style="padding: 12px; border: 1px solid #dce3ed; border-radius: 8px;">
+            <option value="">All Employment Types</option>
+            <option value="full_time" {% if employment_filter == 'full_time' %}selected{% endif %}>Full Time</option>
+        </select>
+
+        <select name="work_arrangement" style="padding: 12px; border: 1px solid #dce3ed; border-radius: 8px;">
+            <option value="">All Work Arrangements</option>
+            <option value="onsite" {% if arrangement_filter == 'onsite' %}selected{% endif %}>Onsite</option>
+            <option value="hybrid" {% if arrangement_filter == 'hybrid' %}selected{% endif %}>Hybrid</option>
+            <option value="remote" {% if arrangement_filter == 'remote' %}selected{% endif %}>Remote</option>
+        </select>
+
+        <button type="submit" style="
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #245dbb, #287fce);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        ">Search</button>
+
+        <a href="{% url 'opportunities' %}" style="
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: #edf2f8;
+            color: #53627a;
+            text-decoration: none;
+            font-size: 14px;
+        ">Reset</a>
+    </form>
+
+    {% for vacancy in vacancies %}
+
+    <div class="vacancy-card">
+
+        <div class="vacancy-top">
+            <div>
+                <h2>{{ vacancy.job_title }}</h2>
+
+                <div class="meta">
+                    {{ vacancy.employment_type_display }}
+                    ·
+                    {{ vacancy.work_arrangement_display }}
+                </div>
+            </div>
+
+            <div class="match">
+                <strong>{{ vacancy.match_percentage|floatformat:0 }}%</strong>
+                <span>SKILL MATCH</span>
+            </div>
+        </div>
+
+        <p class="description">
+            {{ vacancy.description }}
+        </p>
+
+        <div class="salary">
+            {% if vacancy.salary_min_display and vacancy.salary_max_display %}
+                Rp{{ vacancy.salary_min_display }} – Rp{{ vacancy.salary_max_display }}
+            {% else %}
+                Salary not specified
+            {% endif %}
+        </div>
+
+        <div class="card-footer">
+            <div class="deadline">
+                Application deadline:
+                {{ vacancy.deadline|date:"d M Y" }}
+            </div>
+
+           <a href="{% url 'job_detail' vacancy.vacancy_id %}" class="detail-btn">
+    View Details →
+</a>
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        No job opportunities available at the moment.
+    </div>
+
+    {% endfor %}
+
+</main>
+
+</body>
+</html>

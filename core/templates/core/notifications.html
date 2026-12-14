@@ -1,0 +1,277 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification History | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f6fc;
+            color: #17243d;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 255px;
+            height: 100vh;
+            padding: 32px 22px;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: white;
+            margin: 0 8px 55px;
+        }
+
+        .brand span {
+            color: #58dce9;
+        }
+
+        .menu-label {
+            color: #a9c2df;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0 12px 14px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            color: #c5d6ed;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,.13);
+        }
+
+        .nav-link.active {
+            border-left: 3px solid #58dce9;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 35px 42px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            color: #8995a8;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .notification-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e5eaf2;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .job-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .message {
+            color: #536273;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .date {
+            color: #8995a8;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: capitalize;
+            background: #e5f5fa;
+            color: #087d9f;
+            white-space: nowrap;
+        }
+
+        .empty {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            text-align: center;
+            padding: 55px 20px;
+            color: #8995a8;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: #2457a7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .brand {
+                margin-bottom: 25px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px;
+            }
+
+            .notification-card {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Skill<span>Bridge.</span></div>
+
+    <div class="menu-label">MENU</div>
+
+    <a href="{% url 'dashboard' %}" class="nav-link">
+        ◈ &nbsp; Dashboard
+    </a>
+
+    <a href="{% url 'profile' %}" class="nav-link">
+        ◎ &nbsp; My Profile
+    </a>
+
+    <a href="{% url 'opportunities' %}" class="nav-link">
+        ⌕ &nbsp; Find Opportunities
+    </a>
+
+    <a href="{% url 'my_applications' %}" class="nav-link">
+        ▤ &nbsp; My Applications
+    </a>
+
+    <a href="{% url 'notifications' %}" class="nav-link active">
+        ♧ &nbsp; Notification History
+    </a>
+
+    <a href="{% url 'training' %}" class="nav-link">
+    ✦ &nbsp; Training
+</a>
+
+    <div class="sidebar-bottom">
+        <div class="menu-label">ACCOUNT</div>
+        <a href="{% url 'logout' %}" class="nav-link">
+            ↪ &nbsp; Logout
+        </a>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h1>Notification History</h1>
+        <p>Stay updated with the latest changes to your job applications.</p>
+    </header>
+
+    {% for notification in notifications %}
+
+        <section class="notification-card">
+
+            <div>
+                <h2 class="job-title">
+                    {{ notification.application.vacancy.job_title }}
+                </h2>
+
+                <p class="message">
+                    {{ notification.message }}
+                </p>
+
+                <p class="date">
+                    {{ notification.created_at|date:"d M Y, H:i" }}
+                </p>
+            </div>
+
+            <span class="status">
+                {{ notification.new_status }}
+            </span>
+
+        </section>
+
+    {% empty %}
+
+        <section class="empty">
+            <h3>No Notifications Yet</h3>
+            <p style="margin-top: 8px;">
+                You don't have any application updates at the moment.
+            </p>
+        </section>
+
+    {% endfor %}
+
+</main>
+
+</body>
+</html>

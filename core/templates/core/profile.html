@@ -1,0 +1,780 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | SkillBridge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #10264d;
+    --blue: #174b91;
+    --teal: #087d9f;
+    --cyan: #58dce9;
+    --light-blue: #c5d6ed;
+    --background: #f3f6fc;
+    --text: #17243d;
+    --muted: #8995a8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    width: 255px;
+    height: 100vh;
+    padding: 32px 22px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+}
+
+.brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: white;
+    margin: 0 8px 55px;
+}
+
+.brand span {
+    color: #58dce9;
+}
+
+.menu-label {
+    color: #a9c2df;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 12px 14px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    color: #c5d6ed;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,255,255,.13);
+}
+
+.nav-link.active {
+    border-left: 3px solid #58dce9;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+/* MAIN */
+.main {
+    margin-left: 255px;
+    padding: 35px 42px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.role-badge {
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: #e5f5fa;
+    color: #174b91;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #e5eaf2;
+    margin-bottom: 24px;
+    transition: .2s;
+}
+
+.card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+/* FORMS */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce4f0;
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #17243d;
+    outline: none;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2875c7;
+    box-shadow: 0 0 0 3px rgba(40,117,199,0.1);
+}
+
+input:disabled {
+    background: #f3f6fc;
+    color: #75839b;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 22px;
+    background: linear-gradient(110deg, #245dbb, #287fce);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.btn:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+/* SKILLS AND EXPERIENCE */
+.skill-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.skill-list {
+    margin-top: 25px;
+}
+
+.skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.skill-name {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.skill-category {
+    color: #8290a6;
+    font-size: 12px;
+}
+
+.skill-meta {
+    color: #61718a;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.remove-btn {
+    background: #fff0f0;
+    color: #d34d4d;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.remove-btn:hover {
+    background: #ffe0e0;
+}
+
+.empty {
+    color: #8290a6;
+    font-size: 14px;
+    padding: 15px 0;
+}
+
+/* MESSAGES */
+.messages {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+    background: #e9f7f2;
+    color: #217653;
+    font-size: 14px;
+}
+
+.message.error {
+    background: #fff0f0;
+    color: #bd4242;
+}
+
+.file-preview {
+    margin-bottom: 15px;
+}
+
+.file-preview img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #e5f5fa;
+}
+
+.file-link {
+    color: #2875c7;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.file-link:hover {
+    text-decoration: underline;
+}
+
+.section-divider {
+    border: 0;
+    border-top: 1px solid #e5eaf2;
+    margin: 25px 0;
+}
+
+/* RESPONSIVE */
+@media(max-width: 950px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main {
+        margin-left: 220px;
+        padding: 28px;
+    }
+
+    .skill-form {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .brand {
+        margin-bottom: 25px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px;
+    }
+
+    .form-grid,
+    .skill-form {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .skill-item {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Skill<span>Bridge.</span></div>
+
+    <div class="menu-label">MENU</div>
+
+    <a href="{% url 'dashboard' %}" class="nav-link">
+        ◈ &nbsp; Dashboard
+    </a>
+
+    <a href="{% url 'profile' %}" class="nav-link active">
+        ◎ &nbsp; My Profile
+    </a>
+
+    <a href="{% url 'opportunities' %}" class="nav-link">
+        ⌕ &nbsp; Find Opportunities
+    </a>
+
+       <a href="{% url 'my_applications' %}" class="nav-link">
+        ▤ &nbsp; My Applications
+    </a>
+
+    <a href="{% url 'notifications' %}" class="nav-link">
+        ♧ &nbsp; Notification History
+    </a>
+
+    <a href="{% url 'training' %}" class="nav-link">
+        ✦ &nbsp; Training
+    </a>
+
+    <div class="sidebar-bottom">
+        <div class="menu-label">ACCOUNT</div>
+
+        <a href="{% url 'logout' %}" class="nav-link">
+            ↪ &nbsp; Logout
+        </a>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>My Profile</h1>
+            <p>Manage your personal information and professional skills.</p>
+        </div>
+
+        <div class="role-badge">My Profile</div>
+    </header>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- PERSONAL INFORMATION -->
+    <section class="card">
+        <h2>Personal Information</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Full Name</label>
+                    <input type="text" value="{{ user.full_name }}" disabled>
+                </div>
+
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" value="{{ user.email }}" disabled>
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone_number"
+                           value="{{ profile.phone_number|default:'' }}">
+                </div>
+
+                <div class="field">
+                    <label>Date of Birth</label>
+                    <input type="date" name="date_of_birth"
+                           value="{{ profile.date_of_birth|date:'Y-m-d'|default:'' }}">
+                </div>
+
+                <div class="field">
+                    <label>City ID</label>
+                    <input type="number" name="city"
+                           value="{{ profile.city_id|default:'' }}">
+                </div>
+
+                <div class="field">
+                    <label>Education Level</label>
+                    <select name="education_level">
+                        <option value="">Select education level</option>
+                        <option value="High School" {% if profile.education_level == 'High School' %}selected{% endif %}>High School</option>
+                        <option value="Diploma" {% if profile.education_level == 'Diploma' %}selected{% endif %}>Diploma</option>
+                        <option value="Bachelor" {% if profile.education_level == 'Bachelor' %}selected{% endif %}>Bachelor</option>
+                        <option value="Master" {% if profile.education_level == 'Master' %}selected{% endif %}>Master</option>
+                        <option value="Doctorate" {% if profile.education_level == 'Doctorate' %}selected{% endif %}>Doctorate</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>University</label>
+                    <input type="text" name="university"
+                           value="{{ profile.university|default:'' }}">
+                </div>
+
+                <div class="field">
+                    <label>Major</label>
+                    <input type="text" name="major"
+                           value="{{ profile.major|default:'' }}">
+                </div>
+
+                <div class="field">
+                    <label>Graduation Year</label>
+                    <input type="number" name="graduation_year"
+                           value="{{ profile.graduation_year|default:'' }}">
+                </div>
+
+                <div class="field full">
+                    <label>About Me</label>
+                    <textarea name="biography">{{ profile.biography|default:'' }}</textarea>
+                </div>
+
+                <div class="field">
+                    <label>Portfolio URL</label>
+                    <input type="url" name="portfolio_url"
+                           value="{{ profile.portfolio_url|default:'' }}">
+                </div>
+
+                <div class="field">
+                    <label>LinkedIn URL</label>
+                    <input type="url" name="linkedin_url"
+                           value="{{ profile.linkedin_url|default:'' }}">
+                </div>
+
+                <div class="field">
+                    <label>GitHub URL</label>
+                    <input type="url" name="github_url"
+                           value="{{ profile.github_url|default:'' }}">
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">Save Profile</button>
+        </form>
+    </section>
+
+    <!-- PROFILE PHOTO & CV -->
+    <section class="card">
+        <h2>Profile Photo & CV</h2>
+
+        <form method="POST" enctype="multipart/form-data"
+              style="margin-bottom: 20px;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="upload_photo">
+
+            <div class="field">
+                <label>Profile Photo (JPG or PNG, max 2 MB)</label>
+
+                {% if profile.profile_photo_url %}
+                <div class="file-preview">
+                    <img src="{{ profile.profile_photo_url }}" alt="Profile Photo">
+                </div>
+                {% endif %}
+
+                <input type="file" name="profile_photo"
+                       accept=".jpg,.jpeg,.png" required>
+            </div>
+
+            <button type="submit" class="btn">Upload / Replace Photo</button>
+        </form>
+
+        {% if profile.profile_photo_url %}
+        <form method="POST" style="margin-bottom: 30px;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_photo">
+
+            <button type="submit" class="remove-btn"
+                    onclick="return confirm('Delete your profile photo?')">
+                Delete Photo
+            </button>
+        </form>
+        {% endif %}
+
+        <hr class="section-divider">
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="upload_cv">
+
+            <div class="field">
+                <label>Upload CV (PDF, max 5 MB)</label>
+
+                {% if profile.cv_url %}
+                <p style="margin-bottom: 12px; font-size: 14px;">
+                    Current CV:
+                    <a href="{{ profile.cv_url }}" target="_blank" class="file-link">
+                        View CV
+                    </a>
+                </p>
+                {% endif %}
+
+                <input type="file" name="cv_file"
+                       accept=".pdf,application/pdf" required>
+            </div>
+
+            <button type="submit" class="btn">Upload / Replace CV</button>
+        </form>
+
+        {% if profile.cv_url %}
+        <form method="POST" style="margin-top: 15px;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_cv">
+
+            <button type="submit" class="remove-btn"
+                    onclick="return confirm('Delete your CV?')">
+                Delete CV
+            </button>
+        </form>
+        {% endif %}
+    </section>
+
+    <!-- SKILLS -->
+    <section class="card">
+        <h2>My Skills</h2>
+
+        <form method="POST" class="skill-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_skill">
+
+            <div class="field">
+                <label>Select Skill</label>
+                <select name="skill_id" required>
+                    <option value="">Choose a skill</option>
+                    {% for skill in available_skills %}
+                        <option value="{{ skill.skill_id }}">
+                            {{ skill.skill_name }} — {{ skill.skill_category }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Proficiency</label>
+                <select name="proficiency" required>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                    <option value="expert">Expert</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Years of Experience</label>
+                <input type="number" name="years_experience"
+                       min="0" max="999.9" step="0.1"
+                       value="0" required>
+            </div>
+
+            <div class="field">
+                <button type="submit" class="btn">Add Skill</button>
+            </div>
+        </form>
+
+        <div class="skill-list">
+            {% for item in user_skills %}
+            <div class="skill-item">
+                <div>
+                    <div class="skill-name">{{ item.skill.skill_name }}</div>
+                    <div class="skill-category">{{ item.skill.skill_category }}</div>
+                    <div class="skill-meta">
+                        {{ item.proficiency }} · {{ item.years_experience }} years experience
+                    </div>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="delete_skill">
+                    <input type="hidden" name="skill_id" value="{{ item.skill_id }}">
+                    <button type="submit" class="remove-btn">Remove</button>
+                </form>
+            </div>
+            {% empty %}
+                <p class="empty">You haven't added any skills yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section class="card">
+        <h2>Work Experience</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_experience">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Job Title *</label>
+                    <input type="text" name="job_title"
+                           placeholder="e.g. Software Developer Intern" required>
+                </div>
+
+                <div class="field">
+                    <label>Company Name *</label>
+                    <input type="text" name="company_name"
+                           placeholder="e.g. Google" required>
+                </div>
+
+                <div class="field">
+                    <label>Start Date *</label>
+                    <input type="date" name="start_date" required>
+                </div>
+
+                <div class="field">
+                    <label>End Date</label>
+                    <input type="date" name="end_date">
+                </div>
+
+                <div class="field full">
+                    <label>
+                        <input type="checkbox" name="is_current"
+                               style="width: auto; margin-right: 8px;">
+                        I currently work here
+                    </label>
+                </div>
+
+                <div class="field full">
+                    <label>Description</label>
+                    <textarea name="description"
+                              placeholder="Describe your responsibilities and achievements..."></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">Add Experience</button>
+        </form>
+
+        <div class="skill-list">
+            {% for experience in experiences %}
+            <div class="skill-item">
+                <div>
+                    <div class="skill-name">{{ experience.job_title }}</div>
+
+                    <div class="skill-category">
+                        {{ experience.company_name }}
+                    </div>
+
+                    <div class="skill-meta">
+                        {{ experience.start_date|date:"M Y" }} -
+
+                        {% if experience.is_current %}
+                            Present
+                        {% elif experience.end_date %}
+                            {{ experience.end_date|date:"M Y" }}
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </div>
+
+                    {% if experience.description %}
+                    <p style="font-size: 13px; color: #61718a; margin-top: 10px;">
+                        {{ experience.description }}
+                    </p>
+                    {% endif %}
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="delete_experience">
+                    <input type="hidden" name="experience_id"
+                           value="{{ experience.experience_id }}">
+
+                    <button type="submit" class="remove-btn">Remove</button>
+                </form>
+            </div>
+            {% empty %}
+                <p class="empty">
+                    You haven't added any work experience yet.
+                </p>
+            {% endfor %}
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

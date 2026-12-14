@@ -1,0 +1,263 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant Detail | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f6fc;
+            color: #17243d;
+        }
+
+        .main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #2457a7;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #174b91, #087d9f);
+            padding: 30px;
+            border-radius: 16px;
+            color: white;
+            margin-bottom: 22px;
+        }
+
+        .header h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #e0efff;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            margin-bottom: 18px;
+            color: #174b91;
+        }
+
+        .detail {
+            font-size: 14px;
+            line-height: 2;
+            color: #65738a;
+        }
+
+        .detail strong {
+            color: #17243d;
+        }
+
+        .skill {
+            display: inline-block;
+            background: #eaf3ff;
+            color: #2457a7;
+            padding: 8px 13px;
+            border-radius: 8px;
+            margin: 4px;
+            font-size: 13px;
+        }
+
+        .experience {
+            padding: 15px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .experience:last-child {
+            border-bottom: none;
+        }
+
+        .experience h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .muted {
+            color: #8995a8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .link {
+            color: #2457a7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2457a7;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+<main class="main">
+
+    <a href="{% url 'company_applicants' %}" class="back">
+        ← Back to Applicants
+    </a>
+
+    <section class="header">
+        <h1>{{ job_seeker.user.full_name }}</h1>
+        <p>{{ application.vacancy.job_title }}</p>
+    </section>
+
+    <section class="card">
+        <h2>Personal Information</h2>
+
+        <div class="detail">
+            <p><strong>Email:</strong> {{ job_seeker.user.email }}</p>
+            <p><strong>Phone:</strong> {{ job_seeker.phone_number|default:"Not provided" }}</p>
+            <p><strong>Education:</strong> {{ job_seeker.education_level|default:"Not provided" }}</p>
+            <p><strong>University:</strong> {{ job_seeker.university|default:"Not provided" }}</p>
+            <p><strong>Major:</strong> {{ job_seeker.major|default:"Not provided" }}</p>
+            <p><strong>Graduation Year:</strong> {{ job_seeker.graduation_year|default:"Not provided" }}</p>
+            <p><strong>City:</strong> {{ job_seeker.city.city_name|default:"Not provided" }}</p>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>About Candidate</h2>
+        <p class="detail">
+            {{ job_seeker.biography|default:"No biography provided."|linebreaksbr }}
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Skills</h2>
+
+        {% for item in skills %}
+            <span class="skill">
+                {{ item.skill.skill_name }} —
+                {{ item.proficiency|title }}
+                ({{ item.years_experience }} years)
+            </span>
+        {% empty %}
+            <p class="muted">No skills added yet.</p>
+        {% endfor %}
+    </section>
+
+    <section class="card">
+        <h2>Work Experience</h2>
+
+        {% for item in experiences %}
+            <div class="experience">
+                <h3>{{ item.job_title }}</h3>
+                <p class="muted">{{ item.company_name }}</p>
+                <p class="muted">
+                    {{ item.start_date|default:"-" }}
+                    –
+                    {% if item.is_current %}
+                        Present
+                    {% else %}
+                        {{ item.end_date|default:"-" }}
+                    {% endif %}
+                </p>
+                <p class="detail">
+                    {{ item.description|default:"No description provided."|linebreaksbr }}
+                </p>
+            </div>
+        {% empty %}
+            <p class="muted">No work experience added yet.</p>
+        {% endfor %}
+    </section>
+
+    <section class="card">
+        <h2>Portfolio & Social Links</h2>
+
+        <div class="detail">
+            <p>
+                <strong>Portfolio:</strong>
+                {% if job_seeker.portfolio_url %}
+                    <a href="{{ job_seeker.portfolio_url }}" target="_blank" rel="noopener noreferrer" class="link">Open Portfolio</a>
+                {% else %}
+                    Not provided
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>LinkedIn:</strong>
+                {% if job_seeker.linkedin_url %}
+                    <a href="{{ job_seeker.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="link">Open LinkedIn</a>
+                {% else %}
+                    Not provided
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>GitHub:</strong>
+                {% if job_seeker.github_url %}
+                    <a href="{{ job_seeker.github_url }}" target="_blank" rel="noopener noreferrer" class="link">Open GitHub</a>
+                {% else %}
+                    Not provided
+                {% endif %}
+            </p>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Curriculum Vitae</h2>
+
+        {% if job_seeker.cv_url %}
+            <a href="{{ job_seeker.cv_url }}" target="_blank" rel="noopener noreferrer" class="button">
+                View CV
+            </a>
+        {% else %}
+            <p class="muted">CV has not been uploaded.</p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Application Information</h2>
+        <div class="detail">
+            <p><strong>Applied Position:</strong> {{ application.vacancy.job_title }}</p>
+            <p><strong>Application Date:</strong> {{ application.application_date|date:"d M Y, H:i" }}</p>
+            <p><strong>Status:</strong> {{ application.status|title }}</p>
+            <p><strong>Cover Letter:</strong></p>
+            {{ application.cover_letter|default:"No cover letter provided."|linebreaksbr }}
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,335 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Vacancy | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f6fc;
+            color: #17243d;
+        }
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            padding: 32px 22px;
+            background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+            color: white;
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0 8px 55px;
+        }
+
+        .menu-label {
+            color: #a9bdd8;
+            font-size: 11px;
+            margin: 0 10px 15px;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            color: #dce8f8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .menu-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-weight: 700;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 40px;
+            max-width: 1250px;
+        }
+
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            color: #8995a8;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 25px 0 20px;
+            color: #2457a7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dce3ee;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #17243d;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2457a7;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-cancel {
+            background: #eef2f8;
+            color: #52627a;
+        }
+
+        .btn-submit {
+            background: #2457a7;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #174b91;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+            padding: 12px 15px;
+            border-radius: 9px;
+            background: #fff0f0;
+            color: #b42318;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                padding: 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">SkillBridge.</div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="{% url 'dashboard' %}" class="menu-item">
+            Dashboard
+        </a>
+
+        <a href="{% url 'company_profile' %}" class="menu-item">
+            Company Profile
+        </a>
+
+        <a href="{% url 'company_vacancies' %}" class="menu-item active">
+            Manage Vacancies
+        </a>
+
+        <div class="menu-item">Applicants</div>
+    </aside>
+
+    <main class="main">
+
+        <h1>Add New Vacancy</h1>
+        <p class="subtitle">
+            Create a new job opportunity for job seekers.
+        </p>
+
+        <a href="{% url 'company_vacancies' %}" class="back">
+            ← Back to Manage Vacancies
+        </a>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="messages">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="form-card">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label>Job Title *</label>
+                        <input
+                            type="text"
+                            name="job_title"
+                            placeholder="Example: Junior Data Analyst"
+                            maxlength="180"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Employment Type *</label>
+                        <select name="employment_type" required>
+                            <option value="">Select employment type</option>
+                            <option value="full_time">Full-time</option>
+                            <option value="part_time">Part-time</option>
+                            <option value="internship">Internship</option>
+                            <option value="contract">Contract</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Work Arrangement *</label>
+                        <select name="work_arrangement" required>
+                            <option value="">Select arrangement</option>
+                            <option value="onsite">On-site</option>
+                            <option value="hybrid">Hybrid</option>
+                            <option value="remote">Remote</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Minimum Salary (IDR)</label>
+                        <input
+                            type="number"
+                            name="salary_min"
+                            min="0"
+                            placeholder="Example: 5000000"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Maximum Salary (IDR)</label>
+                        <input
+                            type="number"
+                            name="salary_max"
+                            min="0"
+                            placeholder="Example: 8000000"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Application Deadline</label>
+                        <input
+                            type="date"
+                            name="deadline"
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Job Description *</label>
+                        <textarea
+                            name="description"
+                            placeholder="Describe the responsibilities, qualifications, and requirements for this position..."
+                            required
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'company_vacancies' %}" class="btn btn-cancel">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-submit">
+                        Publish Vacancy
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

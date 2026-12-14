@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile | SkillBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f6fc;
+            color: #17243d;
+        }
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            padding: 32px 22px;
+            background: linear-gradient(145deg, #10264d, #174b91 65%, #087d9f);
+            color: white;
+        }
+
+        .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin: 0 8px 55px;
+        }
+
+        .menu-label {
+            color: #a9bdd8;
+            font-size: 11px;
+            margin: 0 10px 15px;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            color: #dce8f8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .menu-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-weight: 700;
+        }
+
+        .main {
+            margin-left: 255px;
+            padding: 40px;
+        }
+
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+        }
+
+        .topbar p {
+            color: #8995a8;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 850px;
+        }
+
+        .form-card h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #8995a8;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dfe5ef;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            color: #17243d;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2457a7;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 9px;
+            padding: 13px 22px;
+            background: linear-gradient(120deg, #2457a7, #087d9f);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 9px;
+            background: #e8f7ee;
+            color: #237447;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2457a7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">SkillBridge.</div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="{% url 'dashboard' %}" class="menu-item">
+            Dashboard
+        </a>
+
+        <a href="{% url 'company_profile' %}" class="menu-item active">
+            Company Profile
+        </a>
+
+        <a href="{% url 'company_vacancies' %}" class="menu-item">
+    Manage Vacancies
+</a>
+        <a href="{% url 'company_applicants' %}" class="menu-item">
+    Applicants
+</a>
+    </aside>
+
+    <main class="main">
+
+        <a href="{% url 'dashboard' %}" class="back">
+            ← Back to Dashboard
+        </a>
+
+        <div class="topbar">
+            <h1>Company Profile</h1>
+            <p>Manage your company's information and details.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="form-card">
+            <h2>Company Information</h2>
+            <p class="description">
+                Keep your company information accurate and up to date.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input
+                        type="text"
+                        name="company_name"
+                        value="{{ company.company_name|default_if_none:'' }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Industry</label>
+                    <input
+                        type="text"
+                        name="industry"
+                        value="{{ company.industry|default_if_none:'' }}"
+                        placeholder="e.g. Information Technology"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Company Description</label>
+                    <textarea
+                        name="description"
+                        placeholder="Tell us about your company..."
+                    >{{ company.description|default_if_none:'' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Website URL</label>
+                    <input
+                        type="url"
+                        name="website_url"
+                        value="{{ company.website_url|default_if_none:'' }}"
+                        placeholder="https://example.com"
+                    >
+                </div>
+
+                <button type="submit" class="btn">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+
+    </main>
+
+</body>
+</html>
